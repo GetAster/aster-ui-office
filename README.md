@@ -1,5 +1,7 @@
 # Aster UI Office
 
+[![npm version of @getaster/office](https://img.shields.io/npm/v/%40getaster%2Foffice)](https://www.npmjs.com/package/@getaster/office)
+
 Preview Word documents, Excel workbooks and PowerPoint slides in the browser. Each format has its own module worker. Opening a workbook loads only the spreadsheet engine. Your application supplies a File or Blob and decides how to display the result.
 
 Install with `npm install @getaster/office`. Copy the complete `wordcraft/browser`, `gridcraft/browser` and `deckcraft/browser` directories from `node_modules/@getaster/office` to your static assets, preserving the directory structure. You can omit the format you do not use. Serve modules as JavaScript over HTTPS or localhost. The workers need WebAssembly, Web Crypto and permission to import a verified JavaScript blob. If you use a Content Security Policy, the workers need `script-src` permission for `blob:` and 'wasm-unsafe-eval'. Serve workers and their assets from the same origin. Keep each version’s workers, manifests and assets together.
