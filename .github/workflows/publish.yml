@@ -1,0 +1,54 @@
+name: Publish Aster UI Office
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Approved package version
+        required: true
+        type: string
+      sha512:
+        description: SHA-512 of the approved tarball (hex)
+        required: true
+        type: string
+      stage:
+        description: Submit to npm for approval
+        default: false
+        type: boolean
+permissions:
+  contents: read
+concurrency:
+  group: office-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'GetAster/aster-ui-office' && github.ref == 'refs/heads/main'
+    environment: npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Download and verify the reviewed release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          DIGEST: ${{ inputs.sha512 }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$DIGEST" =~ ^[a-f0-9]{128}$ ]]
+          gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" --pattern "getaster-office-$VERSION.tgz" --output office.tgz
+          printf '%s  office.tgz\n' "$DIGEST" | sha512sum --check
+          tar -xOzf office.tgz package/package.json | jq -e --arg version "$VERSION" '
+            .name == "@getaster/office" and .version == $version and
+            .repository.url == "git+https://github.com/GetAster/aster-ui-office.git" and
+            (.scripts == null) and (.publishConfig == null or .publishConfig == {"access":"public"})'
+      - run: npm install --global npm@11.21.3 --ignore-scripts
+      - run: npm publish ./office.tgz --dry-run --ignore-scripts --access public --tag latest
+      - if: inputs.stage
+        run: npm stage publish ./office.tgz --ignore-scripts --access public --tag latest
