@@ -69,4 +69,10 @@ The workbook lists visible sheets. Values are formatted strings from the file, i
 
 All three entry points accept files up to 5 MiB and an optional second argument `{ signal }` for cancellation. Sheet and slide indices start at zero. Bundlers that preserve worker URLs and adjacent assets can use the package entry points `@getaster/office/docx`, `@getaster/office/xlsx` and `@getaster/office/pptx`.
 
+## Acknowledgements
+
+Aster UI Office builds on [WordCraft](https://github.com/storytold/wordcraft), [GridCraft](https://github.com/storytold/gridcraft) and [DeckCraft](https://github.com/storytold/deckcraft) by the ArtCraft Team and their contributors. We’re grateful for their work in bringing document processing to the browser.
+
+## Licensing
+
 Aster’s runtime is licensed under Apache-2.0. Each engine includes separate third-party notices and licence texts.
