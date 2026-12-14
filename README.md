@@ -29,6 +29,30 @@ Use `doc.pages` for pagination and `await doc.render(0, 800)` for the first page
 
 Edits use JavaScript string offsets within a single body paragraph. Call `undo()` or `redo()` to revisit changes. Keep the original and review the saved copy, especially for documents with fields or complex formatting. Use trusted documents. The reader checks declared archive sizes and limits layout to 500 pages. Chinese, Japanese or Korean body text can trigger `fonts-unavailable`.
 
+## Structured editing in Word
+
+In the [Solent Cup example](https://getaster.now/open-source/aster-ui/data-and-reporting/#office), choose **Try it!** under **Structured editing in Word**. Select Aurora and the invitation addresses Sam and names the Aurora crew. You can change the greeting and venue before downloading a Word copy.
+
+The app supplies the crew list, remembers each greeting and decides which paragraphs to update. Aster UI Office reads the DOCX, replaces the text and saves a copy in the browser. The document stays on the device. Editing the copy leaves the crew record unchanged.
+
+Pass the original [invitation template](https://getaster.now/samples/solent/Invitation.docx) as a File or Blob. Its third and fourth paragraphs hold the greeting and invitation. If you change the template layout, check those positions.
+
+```js
+async function invite(file, { skipper, boat }, venue, greeting = `Dear ${skipper},`) {
+  const { openDocument } = await import('/office/wordcraft/browser/docx.mjs');
+  const doc = await openDocument(file);
+  try {
+    const paragraphs = await doc.paragraphs();
+    const invitation = `Congratulations on winning the title! We’d love to see the whole ${boat} crew ${venue} at five to collect the cup.`;
+    await doc.replace(2, 0, paragraphs[2].length, greeting);
+    await doc.replace(3, 0, paragraphs[3].length, invitation);
+    return await doc.saveCopy();
+  } finally {
+    doc.close();
+  }
+}
+```
+
 ## Display a slide
 
 With the directories mounted under `/office/`, pass a presentation file and a canvas to this function. Keep the session open for navigation and call `close()` when the viewer closes.
