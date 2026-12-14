@@ -75,4 +75,4 @@ Aster UI Office builds on [WordCraft](https://github.com/storytold/wordcraft), [
 
 ## Licensing
 
-Aster’s runtime is licensed under Apache-2.0. Each engine includes separate third-party notices and licence texts.
+`@getaster/office` is licensed under Apache-2.0. Each engine includes separate third-party notices and licence texts.
