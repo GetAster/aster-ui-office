@@ -145,7 +145,7 @@ async function firstSheet(file) {
 }
 ```
 
-The workbook lists visible sheets. Values are formatted strings from the file, including cached formula results. The preview covers up to 200 rows and 32 columns. Check `clipped` for truncation. Use the returned row heights and column widths to honour hidden rows and columns. Charts may include values from hidden cells.
+The workbook lists visible sheets. Values are formatted strings from the file, including saved formula results. A formula with no saved result is calculated on opening, for up to three seconds in all. One that can't be calculated stays blank, as does every formula that depends on it, and `formulasOmitted` counts them. The preview covers up to 200 rows and 32 columns. Check `clipped` for truncation. Use the returned row heights and column widths to honour hidden rows and columns. Charts may include values from hidden cells.
 
 The `values` result also includes layout and formatting data for the preview:
 
